@@ -26,7 +26,7 @@ class ChampionClientTest < Minitest::Test
       assert_equal "application/json", options[:headers]["Accept"]
       assert_equal "application/json", options[:headers]["Content-Type"]
       assert_equal 5, options[:open_timeout]
-      assert_equal 60, options[:read_timeout]
+      assert_equal 120, options[:read_timeout]
       assert_equal 15, options[:write_timeout]
       response
     end
@@ -64,7 +64,7 @@ class ChampionClientTest < Minitest::Test
     assert_equal({ "Accept" => "application/json", "Content-Type" => "application/json" }, request["headers"])
     assert_equal JSON.generate(calculation_uri: @arguments[:calculation_uri], guid: @arguments[:guid]), request["body"]
     assert_equal 5, request["open_timeout"]
-    assert_equal 60, request["read_timeout"]
+    assert_equal 120, request["read_timeout"]
     assert_equal 15, request["write_timeout"]
     assert_equal "champion_error", failure["event"]
     assert_equal "Timeout::Error", failure["error_class"]

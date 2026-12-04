@@ -12,7 +12,7 @@ class ChampionClient
       body: JSON.generate(calculation_uri: calculation_uri, guid: guid),
       open_timeout: 5,
       # The remote benchmark can take more than 15 seconds to produce a response.
-      read_timeout: 60,
+      read_timeout: 120,
       write_timeout: 15,
       headers: {
         "Accept" => "application/json",
